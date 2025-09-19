@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Medicine Assistant</title>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-storage.js"></script>
+</head>
+<body>
+  <h1>Upload Prescription</h1>
+  <input type="file" id="prescriptionUpload" />
+  <button onclick="uploadPrescription()">Upload</button>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCRV8lU69nLYG_kf3Roafg6AoAscdcSkq0",
+      authDomain: "smart-medicine-assistant.firebaseapp.com",
+      projectId: "smart-medicine-assistant",
+      storageBucket: "smart-medicine-assistant.appspot.com",
+      messagingSenderId: "362778990779",
+      appId: "1:362778990779:web:083855c729d9a5a86bf19e"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const storage = firebase.storage();
+
+    function uploadPrescription() {
+      const file = document.getElementById('prescriptionUpload').files[0];
+      const storageRef = storage.ref('prescriptions/' + file.name);
+      storageRef.put(file).then(() => {
+        alert('Prescription uploaded!');
+      });
+    }
+  </script>
+</body>
+</html>
